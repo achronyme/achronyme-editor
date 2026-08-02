@@ -30,6 +30,11 @@ if (manifest.version !== expected || lockfile.version !== expected ||
     lockfile.packages[""].version !== expected) {
   throw new Error("VS Code package versions do not match " + expected);
 }
+
+const braceExpansion = lockfile.packages["node_modules/brace-expansion"];
+if (!braceExpansion || braceExpansion.version !== "2.1.4") {
+  throw new Error("VSIX must bundle brace-expansion 2.1.4");
+}
 EOF
 
 cargo metadata --locked --format-version 1 > "$metadata_file"
