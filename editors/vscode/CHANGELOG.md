@@ -14,6 +14,7 @@ while both crates and the VSIX drop the beta suffix.
 - Pinned the parser and Circom diagnostics to Achronyme source `0.0.1`.
 - Pinned release builds to Rust 1.96.0 and added a plain SemVer release
   contract across the Rust crates and extension package.
+- Included the repository's Apache-2.0 license in every packaged VSIX.
 - Made the release workflow safe to run from a branch: it builds platform
   artifacts without publishing to the Marketplace or creating a GitHub
   release unless the workflow runs from a matching version tag.

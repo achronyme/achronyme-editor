@@ -14,6 +14,7 @@ cd "$project_root"
 grep -qx "version = \"$editor_version\"" ach-lsp-core/Cargo.toml
 grep -qx "version = \"$editor_version\"" ach-lsp/Cargo.toml
 grep -qx 'channel = "1.96.0"' rust-toolchain.toml
+cmp LICENSE editors/vscode/LICENSE
 
 test "$(grep -c "rev = \"$source_revision\"" ach-lsp-core/Cargo.toml)" -eq 3
 test "$(grep -c "rev = \"$source_revision\"" ach-lsp/Cargo.toml)" -eq 1
