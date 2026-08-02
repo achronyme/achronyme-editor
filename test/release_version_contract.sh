@@ -16,6 +16,13 @@ grep -qx "version = \"$editor_version\"" ach-lsp/Cargo.toml
 grep -qx 'channel = "1.96.0"' rust-toolchain.toml
 cmp LICENSE editors/vscode/LICENSE
 
+if grep -Eq 'VSCE_PAT|Publish to VS Marketplace|vsce publish' \
+    .github/workflows/release.yml; then
+    printf '%s\n' 'release workflow must distribute VSIX files through GitHub Releases only' >&2
+    exit 1
+fi
+grep -Fq 'files: dist/*.vsix' .github/workflows/release.yml
+
 test "$(grep -c "rev = \"$source_revision\"" ach-lsp-core/Cargo.toml)" -eq 3
 test "$(grep -c "rev = \"$source_revision\"" ach-lsp/Cargo.toml)" -eq 1
 
