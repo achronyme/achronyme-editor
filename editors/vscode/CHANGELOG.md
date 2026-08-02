@@ -3,6 +3,25 @@
 All notable changes to the Achronyme VS Code extension are listed here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-08-02
+
+Tracks the language and CLI `0.0.1` release at an exact source revision. The
+extension keeps its existing `0.2.x` version line so upgrades remain monotonic
+while both crates and the VSIX drop the beta suffix.
+
+### Changed
+
+- Pinned the parser and Circom diagnostics to Achronyme source `0.0.1`.
+- Pinned release builds to Rust 1.96.0 and added a plain SemVer release
+  contract across the Rust crates and extension package.
+- Included the repository's Apache-2.0 license in every packaged VSIX.
+- Updated the bundled `brace-expansion` runtime dependency to 2.1.4.
+- Made the release workflow safe to run from a branch: it builds four
+  platform-specific VSIX artifacts and attaches them to GitHub Release only
+  when the workflow runs from a matching version tag.
+- Documented GitHub Release as the supported VSIX distribution channel; this
+  release does not require VS Marketplace credentials.
+
 ## [0.2.0-beta.22]
 
 Tracks the language repo's `0.1.0-beta.22` release. No editor-facing

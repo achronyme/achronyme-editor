@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
   pull_request:
     branches: [main]
 
@@ -46,6 +46,7 @@ jobs:
       - run: cargo clippy --workspace -- -D warnings
       - run: cargo build --workspace
       - run: cargo test --workspace
+      - run: test/release_version_contract.sh
 
   vscode:
     name: VS Code Extension (build, typecheck)

@@ -34,6 +34,17 @@ A play button appears in the editor title bar when a `.ach` file is open. Click 
 
 The extension can automatically download the `ach` CLI from GitHub Releases on first use if it's not found on your system, and checks for updates on each activation.
 
+## Install from VSIX
+
+Download the VSIX for your platform from the
+[GitHub Releases](https://github.com/achronyme/achronyme-editor/releases) page,
+then use **Extensions: Install from VSIX...** in the VS Code command palette.
+You can also install it from a terminal:
+
+```sh
+code --install-extension achronyme-<platform>-<version>.vsix
+```
+
 ## Configuration
 
 | Setting | Default | Description |
