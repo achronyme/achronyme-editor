@@ -1,6 +1,7 @@
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ["v*"]
 
@@ -8,8 +9,36 @@ permissions:
   contents: write
 
 jobs:
+  metadata:
+    name: Verify release metadata
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate package versions and tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./editors/vscode/package.json').version")"
+          CORE_VERSION="$(sed -n 's/^version = "\([^"]*\)"/\1/p' ach-lsp-core/Cargo.toml | head -1)"
+          LSP_VERSION="$(sed -n 's/^version = "\([^"]*\)"/\1/p' ach-lsp/Cargo.toml | head -1)"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::extension version is not plain MAJOR.MINOR.PATCH: $VERSION"
+            exit 1
+          fi
+          if [[ "$CORE_VERSION" != "$VERSION" || "$LSP_VERSION" != "$VERSION" ]]; then
+            echo "::error::Rust and extension package versions do not match"
+            exit 1
+          fi
+          if [[ "${GITHUB_REF_TYPE}" == "tag" && "${GITHUB_REF_NAME}" != "v$VERSION" ]]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match package version v$VERSION"
+            exit 1
+          fi
+          echo "Release version: $VERSION"
+
   build:
     name: Build (${{ matrix.target }})
+    needs: metadata
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -37,6 +66,7 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: 1.96.0
           targets: ${{ matrix.target }}
 
       - name: Build
@@ -88,7 +118,7 @@ jobs:
       - name: Package VSIX per platform
         run: |
           mkdir -p dist
-          VERSION=${GITHUB_REF_NAME#v}
+          VERSION=$(node -p "require('./editors/vscode/package.json').version")
 
           platforms=(
             "linux-x64:ach-lsp-linux-x64:ach-lsp"
@@ -124,7 +154,7 @@ jobs:
     # Skip the marketplace push for pre-release tags that aren't yet
     # ready for public listing. To opt out of a single tag, push with
     # `[skip publish]` in the annotated tag message.
-    if: ${{ !contains(github.event.head_commit.message, '[skip publish]') }}
+    if: ${{ startsWith(github.ref, 'refs/tags/v') && !contains(github.event.head_commit.message, '[skip publish]') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -159,6 +189,7 @@ jobs:
   release:
     name: Create Release
     needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
