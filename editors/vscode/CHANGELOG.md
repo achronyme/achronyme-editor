@@ -3,7 +3,7 @@
 All notable changes to the Achronyme VS Code extension are listed here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-08-02
 
 Tracks the language and CLI `0.0.1` release at an exact source revision. The
 extension keeps its existing `0.2.x` version line so upgrades remain monotonic
