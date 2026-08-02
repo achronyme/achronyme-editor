@@ -16,9 +16,11 @@ while both crates and the VSIX drop the beta suffix.
   contract across the Rust crates and extension package.
 - Included the repository's Apache-2.0 license in every packaged VSIX.
 - Updated the bundled `brace-expansion` runtime dependency to 2.1.4.
-- Made the release workflow safe to run from a branch: it builds platform
-  artifacts without publishing to the Marketplace or creating a GitHub
-  release unless the workflow runs from a matching version tag.
+- Made the release workflow safe to run from a branch: it builds four
+  platform-specific VSIX artifacts and attaches them to GitHub Release only
+  when the workflow runs from a matching version tag.
+- Documented GitHub Release as the supported VSIX distribution channel; this
+  release does not require VS Marketplace credentials.
 
 ## [0.2.0-beta.22]
 

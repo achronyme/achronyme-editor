@@ -5,7 +5,7 @@ set -eu
 project_root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 editor_version="0.2.0"
 source_version="0.0.1"
-source_revision="b39da399b629d39b185a6969a056482c4c26eaac"
+source_revision="bf68181c2fc2156a9bb24a04934c778d0b757f7d"
 metadata_file=$(mktemp)
 trap 'rm -f "$metadata_file"' EXIT HUP INT TERM
 
@@ -22,6 +22,10 @@ if grep -Eq 'VSCE_PAT|Publish to VS Marketplace|vsce publish' \
     exit 1
 fi
 grep -Fq 'files: dist/*.vsix' .github/workflows/release.yml
+grep -Fq \
+    '[GitHub Releases](https://github.com/achronyme/achronyme-editor/releases)' \
+    editors/vscode/README.md
+grep -Fq 'code --install-extension' editors/vscode/README.md
 
 test "$(grep -c "rev = \"$source_revision\"" ach-lsp-core/Cargo.toml)" -eq 3
 test "$(grep -c "rev = \"$source_revision\"" ach-lsp/Cargo.toml)" -eq 1
