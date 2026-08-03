@@ -12,5 +12,6 @@ pub mod diagnostics;
 pub mod diagnostics_circom;
 pub mod document;
 pub mod hover;
+pub mod language_0_1;
 pub mod symbols;
 pub mod types;

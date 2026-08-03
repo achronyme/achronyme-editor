@@ -4,6 +4,13 @@
 /// Returns a Markdown string for the given word, or `None` if the word is not
 /// a known keyword, global, method, or type namespace.
 pub fn hover_for(word: &str) -> Option<&'static str> {
+    if let Some(documentation) = crate::language_0_1::keyword_hover(word) {
+        return Some(documentation);
+    }
+    if let Some(builtin) = crate::language_0_1::host_builtin(word) {
+        return Some(builtin.hover);
+    }
+
     match word {
         // ── Keywords ──────────────────────────────────────────────
         "let" => Some(
@@ -518,6 +525,29 @@ mod tests {
             "export", "as", "Public", "Witness", "Bool",
         ] {
             assert!(hover_for(kw).is_some(), "missing hover for keyword `{kw}`");
+        }
+    }
+
+    #[test]
+    fn concurrency_language_has_hover() {
+        for word in [
+            "concurrent",
+            "spawn",
+            "await",
+            "outcome",
+            "race",
+            "yield_now",
+            "channel_send",
+            "open_file",
+            "tcp_connect",
+            "cancel_check",
+        ] {
+            let documentation = hover_for(word)
+                .unwrap_or_else(|| panic!("missing Achronyme 0.1.0 hover for `{word}`"));
+            assert!(
+                documentation.contains("```ach"),
+                "hover for `{word}` must include an Achronyme code block"
+            );
         }
     }
 
