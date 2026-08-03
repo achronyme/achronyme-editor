@@ -347,6 +347,33 @@ mod tests {
     }
 
     #[test]
+    fn structured_concurrency_source_produces_no_diagnostics() {
+        let text = r#"
+fn work(value) {
+    await yield_now()
+    value * 2
+}
+
+let answer = concurrent {
+    let task = spawn work(21)
+    await task
+}
+"#;
+        let (program, errors) = achronyme_parser::parse_program(text);
+        assert!(
+            errors.is_empty(),
+            "Achronyme 0.1.0 source produced parser errors: {errors:?}"
+        );
+        let debug_ast = format!("{program:#?}");
+        for expected in ["Concurrent", "Spawn", "Await"] {
+            assert!(
+                debug_ast.contains(expected),
+                "Achronyme 0.1.0 source was not parsed as {expected}: {debug_ast}"
+            );
+        }
+    }
+
+    #[test]
     fn single_error_maps_correctly() {
         let text = "let x =";
         let (_prog, errors) = achronyme_parser::parse_program(text);
