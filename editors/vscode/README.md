@@ -16,7 +16,7 @@ Circomlib templates (`Num2Bits`, `Poseidon`, `MiMCSponge`,
 
 ### Semantic highlighting
 
-The LSP adds parser-backed semantic tokens for declarations, parameters,
+The LSP adds lexer-backed semantic tokens for declarations, parameters,
 variables, task handles, functions, methods, builtins, types, strings, numbers,
 operators, and keywords. Functions with source-level suspension and handles
 created by `spawn` carry the standard `async` modifier. Positions and lengths

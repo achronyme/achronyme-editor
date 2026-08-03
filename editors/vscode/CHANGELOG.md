@@ -11,7 +11,7 @@ Tracks Achronyme 0.1.0 and its structured-concurrency language surface.
 
 - Syntax scopes for `concurrent`, `spawn`, `await`, outcome/race modes, task
   operations, owned file I/O, and owned TCP I/O.
-- Parser-backed semantic tokens for declarations, task handles, async calls,
+- Lexer-backed semantic tokens for declarations, task handles, async calls,
   builtins, parameters, types, methods, literals, and operators.
 - Completion snippets and hover documentation for structured tasks, channels,
   timers, permits, owned resources, and cooperative cancellation.
