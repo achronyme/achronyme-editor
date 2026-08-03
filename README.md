@@ -8,10 +8,11 @@ Editor tooling for [Achronyme](https://github.com/achronyme/achronyme), a progra
 
 ## Features
 
-- **Syntax highlighting** — TextMate grammar for `.ach` files: keywords, field/bigint literals, strings, comments, operators, selective imports, export lists
+- **Syntax highlighting** - TextMate grammar for `.ach` files, including structured concurrency and capability-based file/network I/O
+- **Semantic highlighting** - LSP tokens distinguish declarations, task handles, async calls, builtins, parameters, types, methods, strings, numbers, and operators
 - **Parse error diagnostics** — Real-time squiggles with error messages as you type
 - **Hover documentation** — Hover over keywords, global functions, type methods, and static namespaces for inline docs
-- **Autocompletion** — Keywords, 16 global functions, 44 type methods, 6 static namespace members, and code snippets
+- **Autocompletion** - 30 keywords, 43 global functions, 47 type methods, 6 static namespace members, and 16 code snippets
 - **Run button** — Play button in the editor title bar to execute `.ach` files via `ach run` in an integrated terminal
 - **Auto-download CLI** — Downloads `ach` from GitHub Releases if not found; checks for updates on each activation
 
@@ -57,8 +58,12 @@ achronyme-editor/
 ├── ach-lsp/                   Language server (Rust)
 │   └── src/
 │       ├── main.rs            Tokio + tower-lsp-server stdio setup
-│       ├── backend.rs         LanguageServer trait implementation
+│       ├── backend.rs         LanguageServer protocol and semantic token provider
 │       ├── document.rs        Document store + text utilities
+│       └── convert.rs         Core-to-LSP protocol conversions
+├── ach-lsp-core/              Parser-backed editor intelligence
+│   └── src/
+│       ├── semantic_tokens.rs Semantic classification for .ach source
 │       ├── hover.rs           Static hover table (keywords + builtins)
 │       └── completion.rs      Keyword, builtin, and snippet completions
 ├── editors/vscode/            VS Code extension
@@ -79,12 +84,14 @@ The TextMate grammar highlights:
 | Element | Examples |
 |---------|---------|
 | Keywords | `fn`, `let`, `mut`, `if`, `else`, `for`, `while`, `return`, `prove` |
+| Concurrency | `concurrent`, `spawn`, `await`, `outcome`, `race` |
+| Task and I/O calls | `yield_now`, `channel_send`, `open_file`, `tcp_connect`, ... |
 | Control | `import`, `export`, `as`, `from` (contextual), `break`, `continue` |
 | Imports | `import "path" as alias`, `import { x, y } from "path"` |
 | Exports | `export fn`, `export let`, `export { x, y }` |
 | Literals | `42`, `0pxFF`, `0i256d42`, `"string"`, `true`, `false`, `nil` |
-| Globals | `print`, `typeof`, `assert`, `poseidon`, `bigint256`, ... (16 global functions) |
-| Methods | `.push()`, `.map()`, `.filter()`, `.len()`, `.keys()`, ... (44 type methods) |
+| Globals | `print`, `poseidon`, `channel`, `open_file`, `tcp_connect`, ... (43 global functions) |
+| Methods | `.push()`, `.map()`, `.filter()`, `.len()`, `.keys()`, ... (47 type methods) |
 | Statics | `Int::MAX`, `Field::ZERO`, `Field::ORDER`, `BigInt::from_bits`, ... |
 
 ---
@@ -102,6 +109,7 @@ cargo test --workspace
 cd editors/vscode
 npm run build
 npm run typecheck
+npm test
 ```
 
 ---

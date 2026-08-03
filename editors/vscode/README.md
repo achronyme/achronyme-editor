@@ -8,7 +8,19 @@ Edits both `.ach` (Achronyme) and `.circom` (Circom) source.
 
 ### Syntax highlighting
 
-TextMate grammars for both languages, with circomlib templates (`Num2Bits`, `Poseidon`, `MiMCSponge`, `EdDSAPoseidonVerifier`, `Sha256`, …) and the constraint operators (`<==`, `==>`, `<--`, `===`) tokenised distinctly so constraint-emitting lines stand out from witness hints.
+TextMate grammars for both languages. Achronyme scopes structured concurrency,
+`await` modes, task operations, owned file I/O, and owned TCP I/O separately.
+Circomlib templates (`Num2Bits`, `Poseidon`, `MiMCSponge`,
+`EdDSAPoseidonVerifier`, `Sha256`, ...) and constraint operators (`<==`, `==>`,
+`<--`, `===`) remain tokenized distinctly.
+
+### Semantic highlighting
+
+The LSP adds parser-backed semantic tokens for declarations, parameters,
+variables, task handles, functions, methods, builtins, types, strings, numbers,
+operators, and keywords. Functions with source-level suspension and handles
+created by `spawn` carry the standard `async` modifier. Positions and lengths
+use the LSP UTF-16 coordinate contract.
 
 ### Diagnostics
 
@@ -23,7 +35,7 @@ Hover over any keyword, builtin, method, type, or circomlib template to see sign
 
 ### Autocompletion
 
-- **`.ach`** — 27 keywords, 16 globals, 47 prototype methods, 6 statics (`Int::MAX`, `Field::ORDER`, …), and 12 code snippets (`fn`, `prove {}`, `circuit`, `for..in`, `if/else`, …).
+- **`.ach`** - 30 keywords, 43 globals, 47 prototype methods, 6 statics (`Int::MAX`, `Field::ORDER`, ...), and 16 code snippets, including `concurrent`, `spawn`, `await ... as outcome`, and `await [...] as race`.
 - **`.circom`** — 16 keywords, plus snippets for `template`, `signal input/output`, `pragma`, `include`, the constraint operators, and the verified circomlib templates with their canonical parameter shapes.
 
 ### Run button
@@ -64,18 +76,18 @@ code --install-extension achronyme-<platform>-<version>.vsix
 3. If the `ach` CLI is not installed, the extension will offer to download it.
 
 ```ach
-import "./math.ach" as math
-
-fn main() {
-    let x = 42
-    print(math.add(x, 1))
-
-    prove {
-        public out
-        witness secret
-        assert_eq(poseidon(secret), out)
-    }
+fn twice(value) {
+    await yield_now()
+    value * 2
 }
+
+let answer = concurrent {
+    let left = spawn twice(20)
+    let right = spawn twice(1)
+    await left + await right
+}
+
+print(answer)
 ```
 
 ## Try it without installing
