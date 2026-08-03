@@ -3,9 +3,9 @@
 set -eu
 
 project_root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-editor_version="0.2.0"
-source_version="0.0.1"
-source_revision="6256454e91a645e27e1d2e95b4c232c6e551c450"
+editor_version="0.3.0"
+source_version="0.1.0"
+source_revision="4111fa1f6b0d86dc9f86e3a5494673234fde1083"
 metadata_file=$(mktemp)
 trap 'rm -f "$metadata_file"' EXIT HUP INT TERM
 
@@ -60,7 +60,7 @@ const local = metadata.packages.filter((pkg) =>
   pkg.name === "ach-lsp" || pkg.name === "ach-lsp-core");
 
 if (local.length !== 2 || local.some((pkg) => pkg.version !== process.env.EDITOR_VERSION)) {
-  throw new Error("Rust editor package versions are not plain 0.2.0");
+  throw new Error("Rust editor package versions do not match " + process.env.EDITOR_VERSION);
 }
 
 const upstream = metadata.packages.filter((pkg) =>

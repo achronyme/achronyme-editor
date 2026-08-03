@@ -1,6 +1,6 @@
 [package]
 name = "ach-lsp-core"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Core LSP logic for Achronyme: diagnostics, completions, hover, definitions, symbols. No tower-lsp dependency — compiles to WASM."
@@ -13,8 +13,8 @@ default = ["circom"]
 circom = ["dep:circom", "dep:diagnostics"]
 
 [dependencies]
-achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "780d2188e6ba947b0d41b8c8bec360206fd79599" }
-circom = { git = "https://github.com/achronyme/achronyme.git", rev = "780d2188e6ba947b0d41b8c8bec360206fd79599", optional = true }
-diagnostics = { git = "https://github.com/achronyme/achronyme.git", rev = "780d2188e6ba947b0d41b8c8bec360206fd79599", optional = true }
+achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "4111fa1f6b0d86dc9f86e3a5494673234fde1083" }
+circom = { git = "https://github.com/achronyme/achronyme.git", rev = "4111fa1f6b0d86dc9f86e3a5494673234fde1083", optional = true }
+diagnostics = { git = "https://github.com/achronyme/achronyme.git", rev = "4111fa1f6b0d86dc9f86e3a5494673234fde1083", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
