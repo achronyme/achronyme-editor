@@ -73,6 +73,31 @@
         "path": "./syntaxes/circom.tmLanguage.json"
       }
     ],
+    "semanticTokenScopes": [
+      {
+        "language": "achronyme",
+        "scopes": {
+          "keyword.async": [
+            "keyword.control.concurrent.ach"
+          ],
+          "function.async": [
+            "support.function.builtin.task.ach",
+            "support.function.builtin.file.ach",
+            "support.function.builtin.network.ach"
+          ],
+          "function.defaultLibrary": [
+            "support.function.builtin.ach",
+            "support.function.builtin.zk.ach"
+          ],
+          "method.defaultLibrary": [
+            "support.function.method.ach"
+          ],
+          "variable.async": [
+            "variable.other.task.ach"
+          ]
+        }
+      }
+    ],
     "commands": [
       {
         "command": "achronyme.run",
@@ -107,6 +132,7 @@
   "scripts": {
     "build": "node esbuild.mjs",
     "typecheck": "tsc --noEmit",
+    "test": "node test/language-0.1.0-contract.mjs",
     "package": "vsce package"
   },
   "dependencies": {
