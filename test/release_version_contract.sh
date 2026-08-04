@@ -5,7 +5,7 @@ set -eu
 project_root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 editor_version="0.3.0"
 source_version="0.1.0"
-source_revision="4111fa1f6b0d86dc9f86e3a5494673234fde1083"
+source_revision="fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
 metadata_file=$(mktemp)
 trap 'rm -f "$metadata_file"' EXIT HUP INT TERM
 
