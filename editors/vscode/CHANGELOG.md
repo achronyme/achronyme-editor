@@ -3,6 +3,25 @@
 All notable changes to the Achronyme VS Code extension are listed here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-08-03
+
+Tracks Achronyme 0.1.0 and its structured-concurrency language surface.
+
+### Added
+
+- Syntax scopes for `concurrent`, `spawn`, `await`, outcome/race modes, task
+  operations, owned file I/O, and owned TCP I/O.
+- Lexer-backed semantic tokens for declarations, task handles, async calls,
+  builtins, parameters, types, methods, literals, and operators.
+- Completion snippets and hover documentation for structured tasks, channels,
+  timers, permits, owned resources, and cooperative cancellation.
+- Automated TextMate and semantic-token contracts in local tests and CI.
+
+### Changed
+
+- Pinned parser and Circom diagnostics to the audited Achronyme 0.1.0 source
+  revision.
+
 ## [0.2.0] - 2026-08-02
 
 Tracks the language and CLI `0.0.1` release at an exact source revision. The

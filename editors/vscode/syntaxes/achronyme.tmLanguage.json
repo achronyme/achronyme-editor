@@ -8,6 +8,7 @@
     { "include": "#strings" },
     { "include": "#constants" },
     { "include": "#numbers" },
+    { "include": "#concurrency" },
     { "include": "#circuit-definition" },
     { "include": "#prove-block" },
     { "include": "#keywords" },
@@ -144,6 +145,38 @@
         {
           "name": "constant.numeric.integer.ach",
           "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "concurrency": {
+      "patterns": [
+        {
+          "comment": "Structured concurrency and explicit suspension",
+          "name": "keyword.control.concurrent.ach",
+          "match": "\\b(concurrent|spawn|await)\\b"
+        },
+        {
+          "comment": "Contextual await failure and race modes",
+          "match": "\\b(as)\\s+(outcome|race)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.await-mode.ach" },
+            "2": { "name": "constant.language.await-mode.ach" }
+          }
+        },
+        {
+          "comment": "Task, timer, channel, and permit operations",
+          "name": "support.function.builtin.task.ach",
+          "match": "\\b(cancel_check|channel|yield_now|sleep|timeout_after|channel_send|channel_receive|channel_close|permit_pool|bounded_server|permit_acquire|permit_release)\\b(?=\\s*\\()"
+        },
+        {
+          "comment": "Capability-gated compatibility and owned file operations",
+          "name": "support.function.builtin.file.ach",
+          "match": "\\b(read_line|read_file|write_file|open_file|create_file|file_read|file_write|file_close)\\b(?=\\s*\\()"
+        },
+        {
+          "comment": "Capability-gated owned TCP operations",
+          "name": "support.function.builtin.network.ach",
+          "match": "\\b(tcp_connect|tcp_listen|tcp_accept|tcp_read|tcp_write|tcp_close|tcp_listener_close)\\b(?=\\s*\\()"
         }
       ]
     },

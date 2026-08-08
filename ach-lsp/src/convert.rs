@@ -76,3 +76,72 @@ pub fn document_symbol(s: core::DocumentSymbol) -> lsp::DocumentSymbol {
 pub fn text_edit(e: core::TextEdit) -> lsp::TextEdit {
     lsp::TextEdit::new(range(e.range), e.new_text)
 }
+
+pub fn semantic_tokens(
+    mut tokens: Vec<ach_lsp_core::semantic_tokens::SemanticToken>,
+) -> Vec<lsp::SemanticToken> {
+    tokens.sort_by_key(|token| (token.line, token.start));
+    let mut previous_line = 0;
+    let mut previous_start = 0;
+
+    tokens
+        .into_iter()
+        .map(|token| {
+            let delta_line = token.line - previous_line;
+            let delta_start = if delta_line == 0 {
+                token.start - previous_start
+            } else {
+                token.start
+            };
+            previous_line = token.line;
+            previous_start = token.start;
+            lsp::SemanticToken {
+                delta_line,
+                delta_start,
+                length: token.length,
+                token_type: token.kind as u32,
+                token_modifiers_bitset: token.modifiers,
+            }
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ach_lsp_core::semantic_tokens::{SemanticToken, SemanticTokenKind, MOD_ASYNC};
+
+    #[test]
+    fn semantic_tokens_are_delta_encoded() {
+        let converted = semantic_tokens(vec![
+            SemanticToken {
+                line: 2,
+                start: 4,
+                length: 5,
+                kind: SemanticTokenKind::Keyword,
+                modifiers: MOD_ASYNC,
+            },
+            SemanticToken {
+                line: 2,
+                start: 10,
+                length: 4,
+                kind: SemanticTokenKind::Variable,
+                modifiers: 0,
+            },
+            SemanticToken {
+                line: 5,
+                start: 3,
+                length: 7,
+                kind: SemanticTokenKind::Function,
+                modifiers: MOD_ASYNC,
+            },
+        ]);
+
+        assert_eq!(converted.len(), 3);
+        assert_eq!((converted[0].delta_line, converted[0].delta_start), (2, 4));
+        assert_eq!((converted[1].delta_line, converted[1].delta_start), (0, 6));
+        assert_eq!((converted[2].delta_line, converted[2].delta_start), (3, 3));
+        assert_eq!(converted[0].token_type, SemanticTokenKind::Keyword as u32);
+        assert_eq!(converted[0].token_modifiers_bitset, MOD_ASYNC);
+    }
+}

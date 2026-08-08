@@ -2,20 +2,18 @@ use crate::types::*;
 
 /// Build completion items for all Achronyme keywords.
 pub fn keyword_completions() -> Vec<CompletionItem> {
-    [
-        "let", "mut", "fn", "if", "else", "while", "for", "in", "return", "break", "continue",
-        "forever", "public", "witness", "prove", "circuit", "true", "false", "nil", "print",
-        "import", "export", "as", "Public", "Witness", "Field", "Bool",
-    ]
-    .into_iter()
-    .map(|kw| CompletionItem {
-        label: kw.to_string(),
-        kind: CompletionKind::Keyword,
-        detail: None,
-        insert_text: None,
-        insert_text_format: InsertTextFormat::PlainText,
-    })
-    .collect()
+    achronyme_parser::token::KEYWORDS
+        .iter()
+        .map(|(keyword, _)| *keyword)
+        .chain(["Public", "Witness", "Field", "Bool"])
+        .map(|kw| CompletionItem {
+            label: kw.to_string(),
+            kind: CompletionKind::Keyword,
+            detail: None,
+            insert_text: None,
+            insert_text_format: InsertTextFormat::PlainText,
+        })
+        .collect()
 }
 
 /// Build completion items for all Achronyme builtin functions, methods, statics, and code snippets.
@@ -193,7 +191,7 @@ pub fn circom_snippet_completions() -> Vec<CompletionItem> {
         .collect()
 }
 
-/// Global functions (16 items). These are the only functions remaining at global scope in beta.13.
+/// Global functions and the Achronyme 0.1.0 host-operation catalog.
 fn builtin_completions() -> Vec<CompletionItem> {
     let builtins: &[(&str, &str, &str)] = &[
         // (label, insert_text, detail)
@@ -259,7 +257,7 @@ fn builtin_completions() -> Vec<CompletionItem> {
         ("join", "join($1, $2)", "join(list, separator) -> String"),
     ];
 
-    builtins
+    let mut items: Vec<_> = builtins
         .iter()
         .map(|(label, insert, detail)| CompletionItem {
             label: label.to_string(),
@@ -268,7 +266,19 @@ fn builtin_completions() -> Vec<CompletionItem> {
             insert_text: Some(insert.to_string()),
             insert_text_format: InsertTextFormat::Snippet,
         })
-        .collect()
+        .collect();
+    items.extend(
+        crate::language_0_1::HOST_BUILTINS
+            .iter()
+            .map(|builtin| CompletionItem {
+                label: builtin.name.to_string(),
+                kind: CompletionKind::Function,
+                detail: Some(builtin.detail.to_string()),
+                insert_text: Some(builtin.insert_text.to_string()),
+                insert_text_format: InsertTextFormat::Snippet,
+            }),
+    );
+    items
 }
 
 /// Type methods (47 unique names, deduplicated across Int, String, List, Map, Field, BigInt).
@@ -510,6 +520,26 @@ fn code_snippets() -> Vec<CompletionItem> {
             "export let ${1:name} = ${0:expr}",
             "Export a constant",
         ),
+        (
+            "concurrent",
+            "concurrent {\n\t$0\n}",
+            "Structured task scope",
+        ),
+        (
+            "spawn",
+            "spawn ${1:work}(${2:args})",
+            "Spawn one scope-owned child task",
+        ),
+        (
+            "await outcome",
+            "await ${1:task} as outcome",
+            "Recover a task result or failure",
+        ),
+        (
+            "await race",
+            "await [${1:left}, ${2:right}] as race",
+            "Race tasks and clean up the losers",
+        ),
     ];
 
     snippets
@@ -530,7 +560,7 @@ mod tests {
 
     #[test]
     fn keyword_count() {
-        assert_eq!(keyword_completions().len(), 27);
+        assert_eq!(keyword_completions().len(), 30);
     }
 
     #[test]
@@ -541,9 +571,23 @@ mod tests {
     }
 
     #[test]
+    fn concurrency_keywords_are_completed() {
+        let labels: std::collections::HashSet<_> = keyword_completions()
+            .into_iter()
+            .map(|item| item.label)
+            .collect();
+        for keyword in ["concurrent", "spawn", "await"] {
+            assert!(
+                labels.contains(keyword),
+                "missing Achronyme 0.1.0 keyword completion `{keyword}`"
+            );
+        }
+    }
+
+    #[test]
     fn builtin_count() {
         let items = builtin_completions();
-        assert_eq!(items.len(), 16);
+        assert_eq!(items.len(), 43);
         for item in &items {
             assert_eq!(item.kind, CompletionKind::Function);
         }
@@ -574,7 +618,7 @@ mod tests {
             .iter()
             .filter(|i| i.kind == CompletionKind::Snippet)
             .collect();
-        assert_eq!(snippets.len(), 12);
+        assert_eq!(snippets.len(), 16);
     }
 
     #[test]
@@ -591,6 +635,42 @@ mod tests {
                 item.detail.is_some(),
                 "builtin `{}` should have a detail",
                 item.label
+            );
+        }
+    }
+
+    #[test]
+    fn concurrency_and_io_builtins_are_completed() {
+        let labels: std::collections::HashSet<_> = builtin_completions()
+            .into_iter()
+            .map(|item| item.label)
+            .collect();
+        for builtin in [
+            "yield_now",
+            "sleep",
+            "channel",
+            "channel_send",
+            "open_file",
+            "file_read",
+            "tcp_connect",
+            "tcp_accept",
+            "cancel_check",
+        ] {
+            assert!(
+                labels.contains(builtin),
+                "missing Achronyme 0.1.0 builtin completion `{builtin}`"
+            );
+        }
+    }
+
+    #[test]
+    fn concurrency_snippets_are_completed() {
+        let labels: std::collections::HashSet<_> =
+            code_snippets().into_iter().map(|item| item.label).collect();
+        for snippet in ["concurrent", "spawn", "await outcome", "await race"] {
+            assert!(
+                labels.contains(snippet),
+                "missing Achronyme 0.1.0 snippet `{snippet}`"
             );
         }
     }
@@ -647,8 +727,8 @@ mod tests {
     #[test]
     fn snippet_completions_total_count() {
         let items = snippet_completions();
-        // 16 globals + 47 methods + 6 statics + 12 code snippets = 81
-        assert_eq!(items.len(), 81);
+        // 43 globals + 47 methods + 6 statics + 16 code snippets = 112
+        assert_eq!(items.len(), 112);
     }
 
     #[test]
