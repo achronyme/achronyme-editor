@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "ach-lsp"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "ach-lsp-core",
  "achronyme-parser",
@@ -15,7 +15,7 @@ dependencies = [
 
 [[package]]
 name = "ach-lsp-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "achronyme-parser",
  "circom",
@@ -26,16 +26,16 @@ dependencies = [
 
 [[package]]
 name = "achronyme-parser"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "diagnostics",
 ]
 
 [[package]]
 name = "artik"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "memory",
  "num-bigint",
@@ -82,8 +82,8 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "circom"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "artik",
  "diagnostics",
@@ -97,8 +97,8 @@ dependencies = [
 
 [[package]]
 name = "constraints"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "ir-core",
  "memory",
@@ -148,8 +148,8 @@ dependencies = [
 
 [[package]]
 name = "diagnostics"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 
 [[package]]
 name = "either"
@@ -296,8 +296,8 @@ dependencies = [
 
 [[package]]
 name = "ir"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "achronyme-parser",
  "artik",
@@ -317,8 +317,8 @@ dependencies = [
 
 [[package]]
 name = "ir-core"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "diagnostics",
  "memory",
@@ -327,8 +327,8 @@ dependencies = [
 
 [[package]]
 name = "ir-forge"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "achronyme-parser",
  "bincode",
@@ -380,8 +380,8 @@ dependencies = [
 
 [[package]]
 name = "lysis"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "artik",
  "indexmap",
@@ -394,8 +394,8 @@ dependencies = [
 
 [[package]]
 name = "lysis-types"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "memory",
 ]
@@ -408,8 +408,8 @@ checksum = "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
 
 [[package]]
 name = "memory"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "serde",
 ]
@@ -563,8 +563,8 @@ dependencies = [
 
 [[package]]
 name = "resolve"
-version = "0.1.0"
-source = "git+https://github.com/achronyme/achronyme.git?rev=fd07b38e16256e2ed6a8f2b438d340a681c9b0ac#fd07b38e16256e2ed6a8f2b438d340a681c9b0ac"
+version = "0.1.1"
+source = "git+https://github.com/achronyme/achronyme.git?rev=44ab7868b81d69f6a5bb21f792ef5769eec8311f#44ab7868b81d69f6a5bb21f792ef5769eec8311f"
 dependencies = [
  "achronyme-parser",
 ]

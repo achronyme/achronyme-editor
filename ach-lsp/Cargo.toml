@@ -1,6 +1,6 @@
 [package]
 name = "ach-lsp"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 license = "Apache-2.0"
 
@@ -10,7 +10,7 @@ path = "src/main.rs"
 
 [dependencies]
 ach-lsp-core = { path = "../ach-lsp-core" }
-achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "fd07b38e16256e2ed6a8f2b438d340a681c9b0ac" }
+achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "44ab7868b81d69f6a5bb21f792ef5769eec8311f" }
 tower-lsp-server = "0.23"
 tokio = { version = "1", features = ["full"] }
 dashmap = "6"
