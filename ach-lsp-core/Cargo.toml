@@ -13,8 +13,8 @@ default = ["circom"]
 circom = ["dep:circom", "dep:diagnostics"]
 
 [dependencies]
-achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "5eb660b0ec9c28f5125a8f972107a682519a1ed4" }
-circom = { git = "https://github.com/achronyme/achronyme.git", rev = "5eb660b0ec9c28f5125a8f972107a682519a1ed4", optional = true }
-diagnostics = { git = "https://github.com/achronyme/achronyme.git", rev = "5eb660b0ec9c28f5125a8f972107a682519a1ed4", optional = true }
+achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "b1774e88671a1889146804cb812cb099eb9cc006" }
+circom = { git = "https://github.com/achronyme/achronyme.git", rev = "b1774e88671a1889146804cb812cb099eb9cc006", optional = true }
+diagnostics = { git = "https://github.com/achronyme/achronyme.git", rev = "b1774e88671a1889146804cb812cb099eb9cc006", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
