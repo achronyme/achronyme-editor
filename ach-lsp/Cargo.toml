@@ -10,7 +10,7 @@ path = "src/main.rs"
 
 [dependencies]
 ach-lsp-core = { path = "../ach-lsp-core" }
-achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "44ab7868b81d69f6a5bb21f792ef5769eec8311f" }
+achronyme-parser = { git = "https://github.com/achronyme/achronyme.git", rev = "5eb660b0ec9c28f5125a8f972107a682519a1ed4" }
 tower-lsp-server = "0.23"
 tokio = { version = "1", features = ["full"] }
 dashmap = "6"
