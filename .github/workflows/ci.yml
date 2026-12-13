@@ -10,6 +10,8 @@ jobs:
   rust:
     name: Rust (format, clippy, build, test)
     runs-on: self-hosted
+    env:
+      CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@v4
 
